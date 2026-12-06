@@ -29,7 +29,7 @@
       </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
-    <data-source source="LOCAL" name="jdbc:mariadb://127.0.0.1:3306/starmaker [DEBUG]" group="​StarMaker [:com.starmaker.backend.StarMakerApplication.main()]" uuid="5f44491d-2e03-4392-a108-cb1788936ba9">
+    <data-source source="LOCAL" name="jdbc:mariadb://127.0.0.1:3306/starmaker [DEBUG]" group="​StarMaker [:com.starmaker.backend.StarMakerApplication.main()]" uuid="34b7f177-6fba-4ae2-a63f-a432d6845129">
       <driver-ref>mariadb</driver-ref>
       <synchronize>true</synchronize>
       <imported>true</imported>

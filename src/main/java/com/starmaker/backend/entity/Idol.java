@@ -25,6 +25,9 @@ public class Idol {
 
     @Column(nullable = false, unique = true)
     private String name;
+
+    @Column(nullable = false, unique = true)
+    private String engName;
     
     @Column(nullable = false)
     private String groupType;
@@ -33,16 +36,16 @@ public class Idol {
     private String sex;
 
     @OneToMany(mappedBy = "memberShip", fetch = FetchType.LAZY)
-    private List<IdolMemberShip> idolGroupMember  = new ArrayList<>();;
+    private List<IdolMemberShip> idolGroupMember  = new ArrayList<>();
     
     @Column(nullable = false)
     private LocalDate debut;
 
     @OneToMany(mappedBy = "idolAlbum", fetch = FetchType.LAZY)
-    private List<Album> album;
+    private List<Album> album = new ArrayList<>();
 
     @OneToMany(mappedBy = "fans", fetch = FetchType.LAZY)
-    private List<Fans> fandom;
+    private List<Fans> fandom = new ArrayList<>();
 
     private String fandomName;
 
@@ -53,6 +56,32 @@ public class Idol {
         this.sex = sex;
         this.debut = debut;
         this.fandomName = fandomName;
+    }
+
+    public void patch(    String name,
+                          String engName,
+                          String groupType,
+                          String sex,
+                          LocalDate debut,
+                          String fandomName) {
+        if (name != null) {
+            this.name = name;
+        }
+        if (engName != null) {
+            this.engName = engName;
+        }
+        if (groupType != null) {
+            this.groupType = groupType;
+        }
+        if (sex != null) {
+            this.sex = sex;
+        }
+        if (debut != null) {
+            this.debut = debut;
+        }
+        if (fandomName != null) {
+            this.fandomName = fandomName;
+        }
     }
 }
     

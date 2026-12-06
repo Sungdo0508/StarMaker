@@ -2,11 +2,9 @@
 <project version="4">
   <component name="db-forest-configuration">
     <data version="2">.
-	1:0:5ac44a5e-81e6-4c2f-8416-b5b6964066fc:​StarMaker [\:com.starmaker.backend.StarMakerApplication.main()]
 	----------------------------------------
-	2:1:5f44491d-2e03-4392-a108-cb1788936ba9
-	3:0:14f78ea2-970c-4911-ad6b-19483ca4e189
-	4:0:2875114c-cc78-4148-9777-e034c7ab5ced
+	1:0:14f78ea2-970c-4911-ad6b-19483ca4e189
+	2:0:2875114c-cc78-4148-9777-e034c7ab5ced
 		.</data>
   </component>
 </project>

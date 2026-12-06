@@ -16,6 +16,8 @@ public class IdolDto {
 
     private String name;
 
+    private String engName;
+
     private String groupType;
 
     private String sex;
@@ -30,7 +32,7 @@ public class IdolDto {
 
     public static IdolDto fromEntity(Idol idol) {
         return IdolDto.builder()
-                .id(idol.getId()).name(idol.getName()).groupType(idol.getGroupType()).sex(idol.getSex()).debut(idol.getDebut()).idolGroupMember(idol.getIdolGroupMember()).album(idol.getAlbum()).fandomName(idol.getFandomName()).build();
+                .id(idol.getId()).name(idol.getName()).engName(idol.getEngName()).groupType(idol.getGroupType()).sex(idol.getSex()).debut(idol.getDebut()).idolGroupMember(idol.getIdolGroupMember()).album(idol.getAlbum()).fandomName(idol.getFandomName()).build();
     }
 }
 
