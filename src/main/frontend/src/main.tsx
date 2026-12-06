@@ -1,9 +1,17 @@
-import { StrictMode } from 'react'
+import {Component, StrictMode} from 'react'
 import { createRoot } from 'react-dom/client'
-import MainPage from './pages/MainPage'
+import MainPage from './pages/MainPage.tsx'
+import './styles/index.css';
 
-createRoot(document.getElementById('main')!).render(
-  <StrictMode>
-    <MainPage />
-  </StrictMode>,
-)
+class Main extends Component {
+    render() {
+        return (
+        <StrictMode>
+            <MainPage/>
+        </StrictMode>
+        )
+    }
+}
+export default Main;
+
+createRoot(document.getElementById('main')!).render(<Main/>);

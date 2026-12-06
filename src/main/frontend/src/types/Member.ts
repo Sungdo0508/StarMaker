@@ -1,4 +1,4 @@
-import type {Idol} from "./Idol.ts";
+import type Idol from "./Idol.ts";
 
 export interface Member {
     id: number;

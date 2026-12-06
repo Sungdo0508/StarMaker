@@ -1,0 +1,30 @@
+package com.starmaker.backend.service;
+
+import com.starmaker.backend.dto.IdolCreateRequest;
+import com.starmaker.backend.dto.IdolDto;
+import com.starmaker.backend.entity.Idol;
+import com.starmaker.backend.repository.IdolRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@RequiredArgsConstructor
+@Service
+public class MainService {
+    private final IdolRepository idolRepository;
+
+    @Transactional
+    public IdolDto createIdol (IdolCreateRequest request) {
+        if (request.getName() == null || request.getName().isBlank()) {
+            throw new IllegalArgumentException("아이돌 이름을 입력해주세요.");
+        }
+        if (idolRepository.existsByName(request.getName())) {
+            throw new IllegalArgumentException("이미 등록된 아이돌입니다.");
+            }
+
+        Idol idol = request.toEntity();
+        Idol savedIdol = idolRepository.save(idol);
+        return IdolDto.fromEntity(savedIdol);
+    }
+}
+

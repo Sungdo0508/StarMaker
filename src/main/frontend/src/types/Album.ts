@@ -1,4 +1,4 @@
-import type {Idol} from "./Idol.ts";
+import type Idol from "./Idol.ts";
 import type {Song} from "./Song.ts";
 
 export interface Album {

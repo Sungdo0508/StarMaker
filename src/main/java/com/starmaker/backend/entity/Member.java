@@ -5,7 +5,6 @@ import lombok.*;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.List;
 
 
 @Getter
@@ -38,9 +37,6 @@ public class Member {
 
     @Column(nullable = false)
     private String phoneNumber;
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    private List<Fans> fanMember;
 
     private LocalDate birthday;
 

@@ -1,9 +1,9 @@
 import type {IdolMember} from "./IdolMember.ts";
 import type {Album} from "./Album.ts";
-import type {Song} from "./Song.ts";
 import type {Member} from "./Member.ts";
 
-export interface Idol {
+
+export default interface Idol {
     id: number;
     name: string;
     groupType: string;
@@ -11,6 +11,6 @@ export interface Idol {
     debut: string;
     idolGroupMember: IdolMember[];
     album: Album[];
+    fandomName: string;
     fandom: Member[];
-    songIdolMember: Song[];
 }

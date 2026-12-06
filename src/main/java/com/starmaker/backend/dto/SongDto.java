@@ -8,10 +8,8 @@ import lombok.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Getter @Setter
-@ToString
-@AllArgsConstructor
-@NoArgsConstructor
+@Getter
+@Builder
 public class SongDto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

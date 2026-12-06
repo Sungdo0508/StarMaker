@@ -1,25 +1,17 @@
 package com.starmaker.backend.dto;
 
 import com.starmaker.backend.entity.Album;
-import com.starmaker.backend.entity.Fans;
-import com.starmaker.backend.entity.IdolMember;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.starmaker.backend.entity.Idol;
+import com.starmaker.backend.entity.IdolMemberShip;
 import lombok.*;
-
 import java.time.LocalDate;
 import java.util.List;
 
 @Getter
-@Setter
-@ToString
-@AllArgsConstructor
-@NoArgsConstructor
+@Builder
 
 public class IdolDto {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
 
     private String name;
@@ -30,9 +22,15 @@ public class IdolDto {
 
     private LocalDate debut;
 
-    private List<IdolMember> IdolGroupMember;
+    private List<IdolMemberShip> idolGroupMember;
 
     private List<Album> album;
 
-    private Fans fandom;
+    private String fandomName;
+
+    public static IdolDto fromEntity(Idol idol) {
+        return IdolDto.builder()
+                .id(idol.getId()).name(idol.getName()).groupType(idol.getGroupType()).sex(idol.getSex()).debut(idol.getDebut()).idolGroupMember(idol.getIdolGroupMember()).album(idol.getAlbum()).fandomName(idol.getFandomName()).build();
+    }
 }
+

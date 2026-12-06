@@ -5,15 +5,14 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
-import lombok.ToString;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 
 @Getter
 @Setter
-@ToString
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
@@ -23,8 +22,8 @@ public class Idol {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false)
     private Long id;
-    
-    @Column(nullable = false)
+
+    @Column(nullable = false, unique = true)
     private String name;
     
     @Column(nullable = false)
@@ -34,7 +33,7 @@ public class Idol {
     private String sex;
 
     @OneToMany(mappedBy = "memberShip", fetch = FetchType.LAZY)
-    private List<IdolMemberShip> idolGroupMember;
+    private List<IdolMemberShip> idolGroupMember  = new ArrayList<>();;
     
     @Column(nullable = false)
     private LocalDate debut;
@@ -44,5 +43,16 @@ public class Idol {
 
     @OneToMany(mappedBy = "fans", fetch = FetchType.LAZY)
     private List<Fans> fandom;
+
+    private String fandomName;
+
+    public Idol(Long id, String name, String groupType, String sex, LocalDate debut, String fandomName) {
+        this.id = id;
+        this.name = name;
+        this.groupType = groupType;
+        this.sex = sex;
+        this.debut = debut;
+        this.fandomName = fandomName;
+    }
 }
     

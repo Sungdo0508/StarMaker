@@ -14,35 +14,21 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
+@Builder
 public class MemberDto {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
 
-    @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
-    private String firstName;
-
-    @Column(nullable = false)
-    private String lastName;
-
-    @Column(nullable = false)
     private String email;
 
-    @Column(nullable = false)
     private String password;
 
-    @Column(unique = true, nullable = false)
     private String nickname;
 
     private String address;
 
-    @Column(nullable = false)
     private String role;
 
     private List<Fans> fanMember;
@@ -51,10 +37,7 @@ public class MemberDto {
 
     private LocalDate birthday;
 
-
-    @Column(nullable = false)
     private Long point;
 
-    @Column(nullable = false)
     private int level;
 }

@@ -17,6 +17,6 @@ public class Fans extends Member {
     @ManyToOne(fetch = FetchType.LAZY)
     private Idol fans;
 
-    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "fanMember")
-    private List<Member> fansList;
+    @ManyToMany(fetch = FetchType.LAZY)
+    private List<Idol> fansList;
 }
