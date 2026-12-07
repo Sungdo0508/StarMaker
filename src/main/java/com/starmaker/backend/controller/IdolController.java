@@ -3,7 +3,6 @@ package com.starmaker.backend.controller;
 
 import com.starmaker.backend.dto.IdolCreateRequest;
 import com.starmaker.backend.dto.IdolDto;
-import com.starmaker.backend.entity.Idol;
 import com.starmaker.backend.entity.IdolMember;
 import com.starmaker.backend.service.IdolService;
 import com.starmaker.backend.service.MainService;

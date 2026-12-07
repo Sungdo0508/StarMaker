@@ -1,12 +1,11 @@
 package com.starmaker.backend.controller;
 
 import com.starmaker.backend.dto.IdolDto;
-import com.starmaker.backend.entity.Idol;
-import com.starmaker.backend.repository.IdolRepository;
+import com.starmaker.backend.service.MainService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
 
@@ -14,19 +13,15 @@ import java.util.List;
 @RestController
 public class MainController {
 
-    private final IdolRepository idolRepository;
+    private final MainService mainService;
 
-    @GetMapping("/")
-    public String mainPage() {
-        return "main";
+    @GetMapping
+    public ModelAndView mainPage() {
+        return new ModelAndView("forward:/index.html");
     }
 
-    @ResponseBody
     @GetMapping("/api/idols")
     public List<IdolDto> indexIdolTeam() {
-        return idolRepository.findAll()
-                .stream()
-                .map(IdolDto::fromEntity)
-                .toList();
+        return mainService.getIdolList();
     }
 }

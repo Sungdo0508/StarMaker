@@ -17,13 +17,13 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index.html", "/assets/**",
-                                "/favicon.svg", "/icons.svg", "/api/health","/api/**").permitAll()
+                                "/favicon.svg", "/icons.svg", "/api/health","/api/idols/**").permitAll()
                         .requestMatchers(HttpMethod.POST).permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/idols"));
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/idols/**","/api/**"));
 
         return http.build();
     }

@@ -8,7 +8,6 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@ToString
 @NoArgsConstructor
 @AllArgsConstructor
 public class Fans extends Member {

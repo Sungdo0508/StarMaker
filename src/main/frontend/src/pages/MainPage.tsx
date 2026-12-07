@@ -55,8 +55,8 @@ export default function MainPage() {
             alert("수정할 아이돌이 선택되지 않았습니다.");
             return;
         }
-        const idolData = await fetch(`/api/idols/${updateIdol.id}`, {
-            method: "PUT",
+        const idolData = await fetch(`/api/idols/${updateIdol.name}`, {
+            method: "PATCH",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify(updateIdol),
         });

@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 
 @RequiredArgsConstructor
 @Service
@@ -26,6 +28,13 @@ public class MainService {
         Idol idol = request.toEntity();
         Idol savedIdol = idolRepository.save(idol);
         return IdolDto.fromEntity(savedIdol);
+    }
+    @Transactional(readOnly = true)
+    public List<IdolDto> getIdolList() {
+        return idolRepository.findAll()
+                .stream()
+                .map(IdolDto::fromEntity)
+                .toList();
     }
 }
 
