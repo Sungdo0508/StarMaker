@@ -59,16 +59,12 @@ public class Idol {
     }
 
     public void patch(    String name,
-                          String engName,
                           String groupType,
                           String sex,
                           LocalDate debut,
                           String fandomName) {
         if (name != null) {
             this.name = name;
-        }
-        if (engName != null) {
-            this.engName = engName;
         }
         if (groupType != null) {
             this.groupType = groupType;

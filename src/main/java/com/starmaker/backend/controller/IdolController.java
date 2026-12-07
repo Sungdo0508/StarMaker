@@ -33,8 +33,8 @@ public class IdolController {
     }
 
     @PatchMapping("/{name}")
-    public ResponseEntity<IdolDto> updateIdolInfo(@PathVariable String name, @RequestBody IdolDto idol) {
-        IdolDto updated = idolService.updateIdol(name,idol);
+    public ResponseEntity<IdolDto> updateIdolInfo(@PathVariable String name, @RequestBody IdolCreateRequest idol) {
+        IdolDto updated = idolService.updateIdol(name, idol);
         return (updated != null) ?
                 ResponseEntity.status(HttpStatus.OK).body(updated) :
                 ResponseEntity.status(HttpStatus.BAD_REQUEST).build();

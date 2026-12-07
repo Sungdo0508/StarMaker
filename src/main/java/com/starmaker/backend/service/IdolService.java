@@ -1,5 +1,6 @@
 package com.starmaker.backend.service;
 
+import com.starmaker.backend.dto.IdolCreateRequest;
 import com.starmaker.backend.dto.IdolDto;
 import com.starmaker.backend.entity.Idol;
 import com.starmaker.backend.entity.IdolMember;
@@ -29,12 +30,11 @@ public class IdolService {
     }
 
     @Transactional
-    public IdolDto updateIdol(String name, IdolDto idol) {
+    public IdolDto updateIdol(String name, IdolCreateRequest idol) {
         Idol editIdolTarget = idolRepository.findByName(name).orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
                 "존재하지 않는 아이돌입니다."));
         editIdolTarget.patch(idol.getName(),
-                idol.getEngName(),
                 idol.getGroupType(),
                 idol.getSex(),
                 idol.getDebut(),
