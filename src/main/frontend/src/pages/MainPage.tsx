@@ -11,8 +11,7 @@ export default function MainPage() {
     const [album, setAlbum] = React.useState<Partial<Album>>({});
     const [idolList, setIdolList] = React.useState<Idol[]>([]);
     const [isEditingIdol ,setIsEditingIdol] = React.useState<boolean>(false);
-    const [updateIdol, setUpdateIdol] = React.useState<Partial<Idol>>({});
-
+    const [updateIdol, setUpdateIdol] = React.useState<Partial<Idol>>(idol);
 
     const isModalOpen = isAddingIdol || isEditingIdol;
 
@@ -45,18 +44,14 @@ export default function MainPage() {
     }, []);
 
     const editIdol = async () => {
-        if (updateIdol.id == null) {
-            alert("수정할 아이돌이 선택되지 않았습니다.");
-            return;
-        }
-        const idolData = await fetch(`/api/idols/${updateIdol.id}`, {
+        const idolData = await fetch("/api/idols", {
             method: "PATCH",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(updateIdol),
+            body: JSON.stringify(idol)
         });
         if (idolData.ok ) {
             setIsEditingIdol(false);
-            setUpdateIdol({});
+            setUpdateIdol(updateIdol);
             alert("아이돌이 성공적으로 수정되었습니다.")
         }
         else {
@@ -132,24 +127,24 @@ export default function MainPage() {
                         <div className="edit-idol-zone modal-overlay">
                             <div className="edit-idol-zone modal-content">
                                 <input type="text" name="name" className="edit-idol-name"
-                                   value={updateIdol.name ?? ""}
-                                   onChange={(e) => setUpdateIdol({...updateIdol, name: e.target.value})}>
+                                   value={idol.name ?? ""}
+                                   onChange={(e) => setUpdateIdol({...idol, name: e.target.value})}>
                                 </input>
                                 <select name="groupType" className="edit-idol-groupType"
-                                    value={updateIdol.groupType ?? ""}
-                                    onChange={(e) => setUpdateIdol({...updateIdol, groupType: e.target.value})}>
+                                    value={idol.groupType ?? ""}
+                                    onChange={(e) => setUpdateIdol({...idol, groupType: e.target.value})}>
                                     <option value="GROUP">그룹</option>
                                     <option value="SOLO">솔로</option>
                                 </select>
                                 <select name="sex" className="edit-idol-sex"
-                                    value={updateIdol.sex}
+                                    value={idol.sex}
                                     onChange={(e) => setUpdateIdol({...updateIdol, sex: e.target.value})}>
                                     <option value="MALE">보이그룹/남성</option>
                                     <option value="FEMALE">걸그룹/여성</option>
                                     <option value="MIXED">혼성</option>
                                 </select>
                                 <input type="date" name="debut" className="edit-debut-date"
-                                       value={updateIdol.debut}
+                                       value={idol.debut}
                                        onChange={(e) => setUpdateIdol({...updateIdol, debut: e.target.value})}>
                                 </input>
                                 <input type="text" name="fandomName" className="edit-idol-fandom"

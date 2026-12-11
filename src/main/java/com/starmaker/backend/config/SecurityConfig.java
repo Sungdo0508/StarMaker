@@ -19,6 +19,8 @@ public class SecurityConfig {
                         .requestMatchers("/", "/index.html", "/assets/**",
                                 "/favicon.svg", "/icons.svg", "/api/health","/api/idols/**","/api/**").permitAll()
                         .requestMatchers(HttpMethod.POST).permitAll()
+                        .requestMatchers(HttpMethod.PATCH).permitAll()
+                        .requestMatchers(HttpMethod.DELETE).permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(AbstractHttpConfigurer::disable)
