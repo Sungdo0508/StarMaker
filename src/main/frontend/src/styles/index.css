@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@layer base {
+    @font-face {
+        font-family: 'Sweet';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Light.woff2') format('woff2');
+        font-weight: 900;
+        font-display: swap;
+    }
+
+    body {
+        @apply bg-backGround flex flex-col text-base font-sweet min-h-screen gap-3;
+    }
+}
+@layer components {
+    .btn-primary {
+        @apply inline-flex rounded-lg px-4 py-2 justify-center items-center border-2 cursor-pointer
+        bg-primary text-black border-amber-500;
+    }
+    .main-zone {
+        @apply relative flex flex-col items-center justify-center gap-3 w-full z-60;
+    }
+    .add-idolTap-button {
+        @apply relative z-60;
+    }
+    .modal-overlay {
+        @apply fixed inset-0 bg-modalBackground/50
+        flex items-center justify-center z-50;
+    }
+    .modal-content {
+        @apply bg-backGround text-base rounded-xl p-6 w-full max-w-lg shadow-xl
+        flex flex-col gap-4 max-h-[90vh] border overflow-y-auto;
+    }
+
+    input, select, textarea {
+        font: inherit;
+        @apply leading-tight bg-white border rounded-md text-black px-4 py-2;
+    }
+
+    .idol-list {
+        @apply flex flex-col gap-4 text-4xl;
+    }
+}
+@theme {
+    --font-sweet: "Sweet", sans-serif;
+    --color-primary: #8eea32;
+    --color-backGround: #bae6fd;
+    --color-modalBackground: #024a70;
+}
