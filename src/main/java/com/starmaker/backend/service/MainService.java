@@ -7,6 +7,7 @@ import com.starmaker.backend.repository.IdolRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -35,6 +36,15 @@ public class MainService {
                 .stream()
                 .map(IdolDto::fromEntity)
                 .toList();
+    }
+    @Transactional(readOnly = true)
+    public IdolDto showIdol(String engName) {
+        if (engName == null || engName.isBlank()) {
+            throw new IllegalArgumentException("영어 이름이 없습니다.");
+        }
+        Idol getEngName =  idolRepository.findByEngName(engName).orElseThrow(() -> new IllegalArgumentException (
+                "존재하지 않는 영어 이름입니다."));
+        return IdolDto.fromEntity(getEngName);
     }
 }
 

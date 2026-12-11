@@ -20,7 +20,7 @@ public class MainController {
         return new ModelAndView("forward:/index.html");
     }
 
-    @GetMapping("/api/idols")
+    @GetMapping("/api/idolList")
     public List<IdolDto> indexIdolTeam() {
         return mainService.getIdolList();
     }

@@ -17,7 +17,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index.html", "/assets/**",
-                                "/favicon.svg", "/icons.svg", "/api/health","/api/idols/**").permitAll()
+                                "/favicon.svg", "/icons.svg", "/api/health","/api/idols/**","/api/**").permitAll()
                         .requestMatchers(HttpMethod.POST).permitAll()
                         .anyRequest().authenticated()
                 )

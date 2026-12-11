@@ -12,8 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+
 
 
 @Service
@@ -30,8 +29,8 @@ public class IdolService {
     }
 
     @Transactional
-    public IdolDto updateIdol(String name, IdolCreateRequest idol) {
-        Idol editIdolTarget = idolRepository.findByName(name).orElseThrow(() -> new ResponseStatusException(
+    public IdolDto updateIdol(Long id, IdolCreateRequest idol) {
+        Idol editIdolTarget = idolRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
                 "존재하지 않는 아이돌입니다."));
         editIdolTarget.patch(idol.getName(),

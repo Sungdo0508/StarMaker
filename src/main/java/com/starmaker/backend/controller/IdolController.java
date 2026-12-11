@@ -26,21 +26,26 @@ public class IdolController {
         return mainService.createIdol(request);
     }
 
-    @GetMapping("/{name}")
-    public List<IdolDto> indexIdolSite(@PathVariable("name") String name) {
+    @GetMapping
+    public List<IdolDto> indexIdolSite(String name) {
         return idolService.indexIdol(name);
     }
 
-    @PatchMapping("/{name}")
-    public ResponseEntity<IdolDto> updateIdolInfo(@PathVariable String name, @RequestBody IdolCreateRequest idol) {
-        IdolDto updated = idolService.updateIdol(name, idol);
+    @GetMapping("/{engName}")
+    public IdolDto showIdolSite(@PathVariable("engName") String engName) {
+        return mainService.showIdol(engName);
+    }
+
+    @PatchMapping
+    public ResponseEntity<IdolDto> updateIdolInfo(@PathVariable Long id, @RequestBody IdolCreateRequest idol) {
+        IdolDto updated = idolService.updateIdol(id, idol);
         return (updated != null) ?
                 ResponseEntity.status(HttpStatus.OK).body(updated) :
                 ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
     }
 
-    @PostMapping("/{id}")
-    public String createIdolMember(@RequestBody Long id, IdolMember idolMember) {
+    @PostMapping("/{engName}/{id}")
+    public String createIdolMember(@PathVariable String engName, @PathVariable Long id, @RequestBody IdolMember idolMember) {
         return idolService.createIdolMember(id, idolMember);
     }
 

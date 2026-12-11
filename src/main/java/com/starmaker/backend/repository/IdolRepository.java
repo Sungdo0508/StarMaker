@@ -10,4 +10,6 @@ public interface IdolRepository extends JpaRepository<Idol, Long> {
     boolean existsByName(String name);
 
     Optional<Idol> findByName(String name);
+
+    Optional<Idol> findByEngName(String engName);
 }
