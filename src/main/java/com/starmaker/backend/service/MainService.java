@@ -24,10 +24,8 @@ public class MainService {
         if (idolRepository.existsByName(request.getName())) {
             throw new IllegalArgumentException("이미 등록된 아이돌입니다.");
         }
-
         Idol idol = request.toEntity();
-        Idol savedIdol = idolRepository.save(idol);
-        return IdolDto.fromEntity(savedIdol);
+        return IdolDto.fromEntity(idol);
     }
     @Transactional(readOnly = true)
     public List<IdolDto> getIdolList() {

@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
 
 
 
@@ -21,23 +20,25 @@ public class IdolService {
     private final IdolRepository idolRepository;
 
     @Transactional(readOnly = true)
-    public List<IdolDto> indexIdol(String name) {
-        return idolRepository.findByName(name)
-                .stream()
+    public IdolDto indexIdolSite(String engName) {
+        return idolRepository.findByName(engName)
                 .map(IdolDto::fromEntity)
-                .toList();
+                .orElseThrow();
     }
 
     @Transactional
-    public IdolDto updateIdol(Long id, IdolCreateRequest idol) {
+    public IdolDto updateIdol(IdolCreateRequest request, Long id) {
         Idol editIdolTarget = idolRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
-                "존재하지 않는 아이돌입니다."));
-        editIdolTarget.patch(idol.getName(),
-                idol.getGroupType(),
-                idol.getSex(),
-                idol.getDebut(),
-                idol.getFandomName());
+                "존재하지 않는 아이돌입니다. ID: " + id
+        ));
+        editIdolTarget.patch(
+                request.getName(),
+                request.getEngName(),
+                request.getGroupType(),
+                request.getSex(),
+                request.getDebut(),
+                request.getFandomName());
         return IdolDto.fromEntity(editIdolTarget);
     }
 

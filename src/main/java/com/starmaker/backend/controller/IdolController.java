@@ -7,11 +7,9 @@ import com.starmaker.backend.entity.IdolMember;
 import com.starmaker.backend.service.IdolService;
 import com.starmaker.backend.service.MainService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/idols")
@@ -26,22 +24,15 @@ public class IdolController {
         return mainService.createIdol(request);
     }
 
-    @GetMapping
-    public List<IdolDto> indexIdolSite(String name) {
-        return idolService.indexIdol(name);
-    }
-
     @GetMapping("/{engName}")
     public IdolDto showIdolSite(@PathVariable("engName") String engName) {
         return mainService.showIdol(engName);
     }
 
-    @PatchMapping
-    public ResponseEntity<IdolDto> updateIdolInfo(@PathVariable Long id, @RequestBody IdolCreateRequest idol) {
-        IdolDto updated = idolService.updateIdol(id, idol);
-        return (updated != null) ?
-                ResponseEntity.status(HttpStatus.OK).body(updated) :
-                ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+    @PatchMapping("/{id}")
+    public ResponseEntity<IdolDto> updateIdolInfo(@RequestBody IdolCreateRequest request, @PathVariable("id") Long id) {
+        IdolDto updated = idolService.updateIdol(request, id);
+        return ResponseEntity.ok(updated);
     }
 
     @PostMapping("/{engName}/{id}")
