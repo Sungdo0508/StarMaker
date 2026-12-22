@@ -90,7 +90,7 @@ export default function MainPage() {
                                 <a href={`/api/idols/${encodeURIComponent(item.engName)}`}>
                                     {item.name}
                                 </a>
-                                <button className="edit-idol"
+                                <button className="edit-idol btn-primary"
                                         onClick={() => openEditIdolModal(item)}> 수정하기
                                 </button>
                             </div>
@@ -102,6 +102,7 @@ export default function MainPage() {
                     {isAddingIdol && (
                         <div className="add-modal modal-overlay">
                             <div className="add-idol-zone modal-content">
+                                <button type="button" className="close-button" onClick={() => setIsAddingIdol(false)}>X</button>
                                 <input type="text" name="name" className="add-idol-name"
                                        value={idol.name ?? ""} placeholder="이름"
                                        onChange={(e) => setIdol({...idol, name: e.target.value})}
@@ -149,6 +150,7 @@ export default function MainPage() {
                     {isEditingIdol && (
                         <div className="edit-idol-zone modal-overlay">
                             <div className="edit-idol-zone modal-content">
+                                <button type="button" className="close-button" onClick={() => setIsEditingIdol(false)}>X</button>
                                 <input type="text" name="name" className="edit-idol-name"
                                    value={updateIdol.name ?? ""}
                                    onChange={(e) => setUpdateIdol({...updateIdol, name: e.target.value})}>

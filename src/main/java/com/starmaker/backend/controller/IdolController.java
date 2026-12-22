@@ -39,5 +39,9 @@ public class IdolController {
     public String createIdolMember(@PathVariable String engName, @PathVariable Long id, @RequestBody IdolMember idolMember) {
         return idolService.createIdolMember(id, idolMember);
     }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<IdolDto> deleteIdolSite(@PathVariable("id") Long id) {
+        return idolService.deleteIdol(id);
+    }
 
 }

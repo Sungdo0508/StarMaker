@@ -49,9 +49,10 @@ public class Idol {
 
     private String fandomName;
 
-    public Idol(Long id, String name, String groupType, String sex, String s, LocalDate debut, String fandomName) {
+    public Idol(Long id, String name, String engName, String groupType, String sex, LocalDate debut, String fandomName) {
         this.id = id;
         this.name = name;
+        this.engName = engName;
         this.groupType = groupType;
         this.sex = sex;
         this.debut = debut;

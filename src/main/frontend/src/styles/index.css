@@ -40,6 +40,9 @@
     .idol-list {
         @apply flex flex-col gap-4 text-4xl;
     }
+    .close-button {
+        @apply text-red-600 border right-auto;
+    }
 }
 @theme {
     --font-sweet: "Sweet", sans-serif;

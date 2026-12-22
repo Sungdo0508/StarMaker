@@ -7,6 +7,7 @@ import com.starmaker.backend.entity.IdolMember;
 import com.starmaker.backend.repository.IdolRepository;
 import lombok.*;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -42,7 +43,13 @@ public class IdolService {
         return IdolDto.fromEntity(editIdolTarget);
     }
 
+
+
     public String createIdolMember(Long id, IdolMember idolMember) {
+        return null;
+    }
+
+    public ResponseEntity<IdolDto> deleteIdol(Long id) {
         return null;
     }
 }
